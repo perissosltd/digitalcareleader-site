@@ -1,0 +1,15 @@
+<style>
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:440px;margin-left:auto;background:#fff;color:var(--ink);border:1px solid #cfdcdc;border-radius:12px;box-shadow:0 16px 50px rgba(0,30,32,.28);padding:20px 22px;font-size:16px}
+.ck[hidden]{display:none}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ck .b{min-height:48px;padding:10px 14px;font-size:16px}.ck a{color:var(--teal)}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Cookie choices" hidden><p>Can we use analytics cookies to see how people use this site? It works the same either way. <a href="%%PRIV%%#cookies">Read more</a></p><div><button class="b k" type="button" data-c="no">Decline</button><button class="b k" type="button" data-c="yes">Accept</button></div></div>
+<script>{
+const box=document.getElementById('ck'),K='dcl-cookies';let mem=null;
+const get=()=>{try{return localStorage.getItem(K)}catch{return mem}},set=v=>{mem=v;try{localStorage.setItem(K,v)}catch{}};
+const live=/(^|\.)digitalcareleader\.com$/.test(location.hostname),ID='G-C7RD0KFV9V';
+const load=()=>{if(!live||window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)};
+const clear=()=>document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>['','.digitalcareleader.com','digitalcareleader.com'].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')));
+const c=get();if(c==='yes')load();else if(c!=='no')box.hidden=false;
+box.onclick=e=>{const v=e.target.dataset.c;if(!v)return;const was=get();set(v);box.hidden=true;if(v==='yes')load();else{clear();if(was==='yes')location.reload()}};
+document.getElementById('ckopen').onclick=()=>{box.hidden=false;box.querySelector('button').focus()};
+}</script>

@@ -1,0 +1,15 @@
+<style>.ac{max-width:640px}.ac b.k{display:inline-flex;align-items:center;gap:10px;font:700 20px Playfair,serif;margin-bottom:20px}.ac b.k::before{content:"";width:16px;height:16px;background:var(--teal)}.ac h1{font-size:clamp(34px,4.6vw,52px)!important}.ac form{display:grid;gap:12px;margin-top:30px}.ac label{font-weight:600}.ac input{font:inherit;min-height:54px;padding:12px 16px;border:1px solid #7d9091;border-radius:6px;width:100%}.ac .er{color:#a32020;font-size:16px}.ac .er:empty{display:none}.ac small{display:block;margin-top:18px;font-size:15px;color:var(--soft)}.ac .ok2{font-size:20px;font-weight:600;margin-top:30px}</style>
+<div class="ac"><b class="k">DCL Academy</b><h1>Professional qualifications for digital leaders in adult social care.</h1><p class="in">Join the waitlist and we'll let you know when enrolment opens.</p>
+<form id="wl" novalidate><label for="em">Your email address</label><input id="em" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="er"><p class="er" id="er" role="alert"></p><button class="b t" type="submit">Join the waitlist</button></form>
+<p class="ok2" id="okm" role="status"></p><small>Your email will only be used to notify you about enrolment.</small></div>
+<script>{
+const f=document.getElementById('wl'),e=document.getElementById('em'),er=document.getElementById('er'),b=f.querySelector('button');
+e.oninput=()=>er.textContent='';
+f.onsubmit=async v=>{v.preventDefault();const email=e.value.trim();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){er.textContent='Please enter a valid email address.';e.focus();return}
+if(!/(^|\.)digitalcareleader\.com$/.test(location.hostname)){er.textContent='This is a preview so nothing was sent.';return}
+b.disabled=true;b.textContent='Please wait...';er.textContent='';let ok=false;
+try{const r=await fetch('https://perissos.app.n8n.cloud/webhook/dcl-academy-waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email}),signal:AbortSignal.timeout(20000)});ok=r.ok&&(await r.json()).success===true}catch{}
+if(ok){if(window.gtag)gtag('event','academy_waitlist_signup',{event_category:'Academy',event_label:'Waitlist signup'});f.hidden=true;f.style.display='none';document.getElementById('okm').textContent="You're on the list. We'll be in touch."}
+else{b.disabled=false;b.textContent='Join the waitlist';er.textContent="We couldn't add you just now. Please try again or email hello@digitalcareleader.com."}};
+}</script>

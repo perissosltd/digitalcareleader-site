@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://digitalcareleader.com/sitemap.xml
