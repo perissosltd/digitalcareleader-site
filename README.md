@@ -13,10 +13,3 @@ The site served at digitalcareleader.com.
 3. Commit `src/` and `site/` together.
 
 `build.py` also makes `preview/`, which is a private preview that links to the test version of the plan tool. It isn't committed.
-
-## Site rules
-
-- One call to action: "Get my free plan".
-- No prices, no names or experience and no book a call button.
-- No company details in the footer. They're in the terms, which the law requires somewhere on the site.
-- Google Analytics only loads after someone accepts cookies.
