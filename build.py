@@ -21,6 +21,7 @@ def page(kind,title,desc,path,mode):
     head=''
     if live:
         head='<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+        head+='\n<meta name="google-site-verification" content="VBWCvm65pD2xbH8nYMAw_cYsQ4GpOHNp4dUSM4MaKM8">'
         if kind in('nf','academy'): head+='\n<meta name="robots" content="noindex">'
         else: head+=f'\n<link rel="canonical" href="{S}{path}">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Digital Care Leader">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{S}{path}">\n<meta property="og:image" content="{S}/share.png">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>'
     elif kind=='home': head='<meta name="claude:search" content="Private preview of the Digital Care Leader website, a UK service that helps care providers spend less time chasing care notes and paperwork. Shows example one-page plans, how it works and links to the free plan tool. Teal, white and black with serif headlines.">'
