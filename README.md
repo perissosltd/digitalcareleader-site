@@ -13,3 +13,5 @@ The site served at digitalcareleader.com.
 3. Commit `src/` and `site/` together.
 
 `build.py` also makes `preview/`, which is a private preview that links to the test version of the plan tool. It isn't committed.
+
+`build.py` also adds the Google Search Console verification meta tag to every live page.
